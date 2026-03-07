@@ -1,0 +1,50 @@
+import { motion, AnimatePresence } from 'framer-motion';
+import { Play, Pause, Square } from 'lucide-react';
+import { useGlobalAudio } from '../../contexts/AudioContext';
+
+export function AudioPlayerWidget() {
+  const { hasActiveAudio, playing, track, toggle, stop } = useGlobalAudio();
+
+  if (!hasActiveAudio) return null;
+
+  const label = track?.surahName
+    ? `${track.surahName} · ${track.fromVerse}–${track.toVerse}${track.currentIndex >= 0 ? ` · ${track.currentIndex + 1}/${(track.toVerse - track.fromVerse + 1)}` : ''}`
+    : 'Lecture en cours';
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ y: 80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 80, opacity: 0 }}
+        transition={{ type: 'spring', damping: 25 }}
+        className="fixed bottom-0 left-0 right-0 z-50 safe-bottom"
+      >
+        <div className="mx-3 mb-3 md:mx-6 md:mb-4 md:max-w-xl md:ml-auto md:mr-auto p-3 rounded-2xl bg-primary text-cream shadow-lg border border-primary/20 backdrop-blur">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggle}
+              className="shrink-0 w-10 h-10 rounded-full bg-cream/20 hover:bg-cream/30 flex items-center justify-center transition-colors"
+              aria-label={playing ? 'Pause' : 'Lecture'}
+            >
+              {playing ? <Pause size={20} /> : <Play size={20} className="ml-0.5" />}
+            </button>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium truncate">{label}</p>
+              <p className="text-xs text-cream/70">Récitation en cours</p>
+            </div>
+            <button
+              type="button"
+              onClick={stop}
+              className="shrink-0 w-10 h-10 rounded-full bg-cream/20 hover:bg-cream/30 flex items-center justify-center transition-colors"
+              aria-label="Arrêter"
+            >
+              <Square size={18} />
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
