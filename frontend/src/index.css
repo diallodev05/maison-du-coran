@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* House of Quran fonts — me_quranR3HOQ.ttf (name must match font internal name for reliable load) */
+@font-face {
+  font-family: "me_quranR3HOQ";
+  src:
+    local("me_quranR3HOQ"),
+    local("Me Quran R3 HOQ"),
+    local("Me Quran"),
+    url("/fonts/me_quranR3HOQ.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PDMS Saleem";
+  src:
+    local("PDMS Saleem"),
+    local("PDASTB"),
+    url("/fonts/pdms_saleem.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Me Quran";
+  src:
+    local("Me Quran"),
+    url("/fonts/me_quran.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tanzil-style fonts — KFGQPC (King Fahd Quran Printing Complex) via CDN */
+@font-face {
+  font-family: "KFGQPC Uthmanic Script HAFS";
+  src:
+    local("KFGQPC Uthmanic Script HAFS"),
+    url("https://cdn.jsdelivr.net/npm/kfgqpc-uthmanic-script-hafs-regular@1.0.0/arabic.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KFGQPC Uthman Taha Naskh";
+  src:
+    local("KFGQPC Uthman Taha Naskh"),
+    local("Uthman TN1"),
+    url("https://cdn.jsdelivr.net/gh/quranwbw/qpc-fonts@master/various-woff2/UthmanTN1%20Ver10.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-primary: #0f3d2e;
+  --color-cream: #f6f4ed;
+  --color-sage: #a8c3a0;
+  --color-gold: #c9a227;
+  --color-charcoal: #1e1e1e;
+  --radius-card: 16px;
+  --shadow-soft: 0 4px 20px rgba(15, 61, 46, 0.08);
+  --shadow-card: 0 4px 24px rgba(15, 61, 46, 0.06);
+  /* Default Arabic: me_quranR3HOQ (House of Quran), fallback Amiri */
+  --font-arabic: "me_quranR3HOQ", "Amiri", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-cream text-charcoal min-h-screen;
+    font-family: var(--font-sans);
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  /* Arabic font options — me_quranR3HOQ = House of Quran main font */
+  .font-arabic-me-quran {
+    font-family: "me_quranR3HOQ", "Amiri", serif;
+  }
+  .font-arabic-me-quran-simplified {
+    font-family: "me_quranR3HOQ", "Amiri", serif;
+  }
+  .font-arabic-pdms-saleem {
+    font-family: "PDMS Saleem", "Amiri", serif;
+  }
+  .font-arabic-amiri {
+    font-family: "Amiri", serif;
+  }
+  .font-arabic-noto {
+    font-family: "Noto Naskh Arabic", serif;
+  }
+  .font-arabic-scheherazade {
+    font-family: "Scheherazade New", serif;
+  }
+  .font-arabic-default {
+    font-family: "me_quranR3HOQ", "Amiri", "Noto Naskh Arabic", serif;
+  }
+  /* Tanzil.net fonts — KFGQPC (King Fahd) */
+  .font-arabic-kfgqpc-hafs {
+    font-family: "KFGQPC Uthmanic Script HAFS", "Amiri", serif;
+  }
+  .font-arabic-kfgqpc-naskh {
+    font-family: "KFGQPC Uthman Taha Naskh", "Amiri", serif;
+  }
+}
+
+/* Islamic geometric pattern - very subtle */
+.bg-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='%230F3D2E' fill-opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Desktop-first responsive container */
+.container-app {
+  width: 100%;
+  max-width: 28rem; /* 448px mobile */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-app {
+    max-width: 42rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-app {
+    max-width: 56rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .container-app {
+    max-width: 64rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+@media (min-width: 1536px) {
+  .container-app {
+    max-width: 72rem;
+  }
+}
