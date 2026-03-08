@@ -62,11 +62,15 @@ export async function fetchAllVersesInChapter(
 
 /**
  * Full URL for verse or word-by-word audio.
- * API returns relative path; CDN base is verses.quran.com.
+ * API returns: relative path (e.g. Sudais/mp3/001001.mp3) or protocol-relative
+ * (e.g. //mirrors.quranicaudio.com/...) for some reciters (Al-Hussary, Al-Tablawi).
  */
 export function getAudioUrl(relativePath: string): string {
   if (!relativePath) return '';
-  if (relativePath.startsWith('http')) return relativePath;
+  if (relativePath.startsWith('http://') || relativePath.startsWith('https://'))
+    return relativePath;
+  if (relativePath.startsWith('//'))
+    return `https:${relativePath}`;
   return `${QURAN_AUDIO_BASE}/${relativePath}`;
 }
 
