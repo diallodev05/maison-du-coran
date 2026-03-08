@@ -57,14 +57,23 @@ export const ALIGN_OPTIONS = [
   { id: 'justify', label: 'Justifié' },
 ] as const;
 
-/** Arabic font options — HoQ + Tanzil (tanzil.net) */
+/** Arabic font options — HoQ + Tanzil + Urdunigaar top Quranic fonts
+ *  https://urdunigaar.com/download-quranic-font-quran-standard-font-islamic-fonts/ */
 export const FONT_OPTIONS = [
-  { id: 'me_quran', label: 'Me Quran (Tanzil)' },
+  /* CDN fonts — work out of the box */
+  { id: 'kfgqpc_hafs', label: 'KFGQPC Hafs (Roi Fahd)' },
+  { id: 'kfgqpc_naskh', label: 'KFGQPC Naskh (Roi Fahd)' },
+  /* Urdunigaar — top Quranic fonts (download TTF to public/fonts/) */
+  { id: 'al_qalam', label: 'Al Qalam Quran Majeed' },
+  { id: 'hafs_arabic', label: 'Hafs Arabic & Quran' },
+  { id: 'pdms_saleem', label: 'PDMS Saleem' },
+  { id: 'muhammadi', label: 'Muhammadi Quranic' },
+  { id: 'al_mushaf', label: 'AL Mushaf' },
+  /* Tanzil / House of Quran */
+  { id: 'me_quran', label: 'Me Quran' },
   { id: 'me_quran_simplified', label: 'Me Quran Simplified' },
-  { id: 'kfgqpc_hafs', label: 'KFGQPC Hafs (Tanzil)' },
-  { id: 'kfgqpc_naskh', label: 'KFGQPC Naskh (Tanzil)' },
-  { id: 'pdms_saleem', label: 'PDMS Saleem (Tanzil)' },
-  { id: 'scheherazade', label: 'Scheherazade (Tanzil)' },
+  /* Google Fonts */
+  { id: 'scheherazade', label: 'Scheherazade' },
   { id: 'amiri', label: 'Amiri' },
   { id: 'default', label: 'Par défaut' },
 ] as const;

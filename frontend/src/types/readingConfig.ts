@@ -49,7 +49,7 @@ export const DEFAULT_READING_CONFIG: ReadingConfig = {
   showTranslation: true,
   showQuran: true,
   align: "center",
-  fontId: "me_quran",
+  fontId: "kfgqpc_hafs",
   versesPerPage: 10,
   memorizationToolEnabled: false,
   memorizationMode: "memorize",
