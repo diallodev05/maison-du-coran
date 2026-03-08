@@ -33,7 +33,7 @@ export function OnboardingScreen() {
           animate={{ opacity: 1 }}
           className="w-full max-w-sm md:max-w-md space-y-5 md:space-y-6"
         >
-          <h1 className="text-2xl md:text-3xl font-semibold text-primary text-center">Connexion</h1>
+          <h1 className="font-heading text-2xl md:text-3xl font-semibold text-primary text-center tracking-tight">Connexion</h1>
           <input
             type="email"
             placeholder="Email"
@@ -73,7 +73,7 @@ export function OnboardingScreen() {
             <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6 md:mb-8">
               <SlideIcon className="text-primary" size={40} />
             </div>
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-charcoal mb-2 md:mb-3">{slides[step].title}</h2>
+            <h2 className="font-heading text-xl md:text-2xl lg:text-3xl font-semibold text-charcoal mb-2 md:mb-3 tracking-tight">{slides[step].title}</h2>
             <p className="text-charcoal/70 text-base md:text-lg">{slides[step].subtitle}</p>
           </motion.div>
         </AnimatePresence>

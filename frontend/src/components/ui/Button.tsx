@@ -18,7 +18,7 @@ export function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const base = 'rounded-card font-medium transition-all active:scale-[0.98] min-h-[44px] flex items-center justify-center gap-2';
+  const base = 'rounded-card font-body font-medium transition-all active:scale-[0.98] min-h-[44px] flex items-center justify-center gap-2';
   const variants = {
     primary: 'bg-primary text-cream shadow-soft hover:bg-primary/90',
     secondary: 'bg-sage/30 text-primary border border-sage/50',

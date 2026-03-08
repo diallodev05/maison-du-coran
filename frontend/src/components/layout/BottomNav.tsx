@@ -11,7 +11,7 @@ const navItems = [
 
 export function BottomNav() {
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-sage/20 safe-bottom z-50">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-sage/25 safe-bottom z-50">
       <div className="flex justify-around items-center h-16 max-w-lg mx-auto px-2 md:max-w-2xl">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink
@@ -31,7 +31,7 @@ export function BottomNav() {
                 >
                   <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
                 </motion.span>
-                <span className="text-xs font-medium">{label}</span>
+                <span className="text-xs font-medium font-body">{label}</span>
               </>
             )}
           </NavLink>

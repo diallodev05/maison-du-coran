@@ -10,7 +10,7 @@ interface CardProps {
 
 export function Card({ children, onClick, className = '', variant = 'default' }: CardProps) {
   const isClickable = !!onClick;
-  const base = 'rounded-card p-5 bg-white/80 backdrop-blur border border-sage/20';
+  const base = 'rounded-card p-5 bg-white/90 backdrop-blur border border-sage/25';
   const elevated = variant === 'elevated' ? 'shadow-card' : 'shadow-soft';
 
   const content = (

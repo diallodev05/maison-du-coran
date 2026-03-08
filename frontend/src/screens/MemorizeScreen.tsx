@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, MicOff, Play, Pause, Award, BookOpen, ClipboardCheck } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -74,10 +75,22 @@ export function MemorizeScreen() {
       return;
     }
     const urls = verses.map((v) => getVerseAudioUrl(v)).filter(Boolean);
-    if (urls.length > 0) {
-      playQueue(urls, { surahName: surah?.nameLatin ?? '', fromVerse, toVerse });
+    if (urls.length > 0 && surah) {
+      playQueue(urls, {
+        surahName: surah.nameLatin,
+        surahNumber: surah.number,
+        fromVerse,
+        toVerse,
+      });
     }
-  }, [listenPlaying, verses, getVerseAudioUrl, playQueue, stopListen, surah?.nameLatin, fromVerse, toVerse]);
+  }, [listenPlaying, verses, getVerseAudioUrl, playQueue, stopListen, surah, fromVerse, toVerse]);
+
+  const navigate = useNavigate();
+  const handleOpenRead = () => {
+    if (surah) {
+      navigate('/lire', { state: { surahNumber: surah.number, fromVerse, toVerse } });
+    }
+  };
 
   useEffect(() => {
     if (step !== 'listen') stopListen();
@@ -253,6 +266,14 @@ export function MemorizeScreen() {
               <p className="text-xs text-charcoal/60 mb-4">
                 {listenPlaying ? 'Lecture en boucle · Clique pour arrêter' : 'Clique pour écouter'}
               </p>
+              <button
+                type="button"
+                onClick={handleOpenRead}
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-medium text-primary hover:bg-primary/10 transition-colors mb-4"
+              >
+                <BookOpen size={18} />
+                Ouvrir la lecture (suivi des versets)
+              </button>
               <Button fullWidth size="lg" onClick={handleStart}>
                 J'ai écouté, je récite
               </Button>

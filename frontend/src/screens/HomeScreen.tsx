@@ -61,13 +61,13 @@ export function HomeScreen() {
           <p className="font-arabic text-2xl md:text-3xl lg:text-4xl text-primary mb-3 md:mb-4">
             {BISMILLAH}
           </p>
-          <p className="text-sm md:text-base text-charcoal/60 mb-1">
+          <p className="font-body text-sm md:text-base text-charcoal/65 mb-1">
             As-salamu alaykum, {userName}
           </p>
-          <h1 className="text-lg md:text-xl font-semibold text-charcoal max-w-xl mx-auto">
+          <h1 className="font-heading text-xl md:text-2xl font-semibold text-charcoal max-w-xl mx-auto tracking-tight">
             Récitation mot à mot · Mémorisation (Hifz) · Pour tous
           </h1>
-          <p className="text-xs text-charcoal/50 mt-2">
+          <p className="font-body text-xs text-charcoal/55 mt-2">
             Inspiré de House of Quran — comme un professeur à la maison
           </p>
         </motion.header>
@@ -79,7 +79,7 @@ export function HomeScreen() {
           animate="show"
           className="space-y-5 mb-8 md:mb-10"
         >
-          <h2 className="text-sm font-medium text-charcoal/60 uppercase tracking-wide">
+          <h2 className="font-heading text-sm font-semibold text-charcoal/70 uppercase tracking-widest">
             Programmes
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
@@ -95,7 +95,7 @@ export function HomeScreen() {
                     <Mic2 className="text-primary" size={26} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-charcoal mb-1">
+                    <h3 className="font-heading font-semibold text-charcoal mb-1 text-base">
                       Récitation mot à mot
                     </h3>
                     <p className="text-xs text-charcoal/60 mb-3">
@@ -124,7 +124,7 @@ export function HomeScreen() {
                     <GraduationCap className="text-charcoal" size={26} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-charcoal mb-1">
+                    <h3 className="font-heading font-semibold text-charcoal mb-1 text-base">
                       Mémorisation (Hifz)
                     </h3>
                     <p className="text-xs text-charcoal/60 mb-3">
@@ -184,7 +184,7 @@ export function HomeScreen() {
           animate="show"
           className="space-y-3 mb-8 md:mb-10"
         >
-          <h2 className="text-sm font-medium text-charcoal/60 uppercase tracking-wide">
+          <h2 className="font-heading text-sm font-semibold text-charcoal/70 uppercase tracking-widest">
             Parcourir par Juz
           </h2>
           <p className="text-sm text-charcoal/70 -mt-1">
@@ -218,7 +218,7 @@ export function HomeScreen() {
           animate="show"
           className="space-y-3 mb-8 md:mb-10"
         >
-          <h2 className="text-sm font-medium text-charcoal/60 uppercase tracking-wide">
+          <h2 className="font-heading text-sm font-semibold text-charcoal/70 uppercase tracking-widest">
             Parcourir par Sourate
           </h2>
           <p className="text-sm text-charcoal/70 -mt-1">
@@ -259,7 +259,7 @@ export function HomeScreen() {
           animate="show"
           className="space-y-3 mb-10"
         >
-          <h2 className="text-sm font-medium text-charcoal/60 uppercase tracking-wide">
+          <h2 className="font-heading text-sm font-semibold text-charcoal/70 uppercase tracking-widest">
             Accès rapide
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -293,7 +293,7 @@ export function HomeScreen() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="pt-6 border-t border-sage/20 flex flex-wrap items-center justify-center gap-6 text-xs text-charcoal/60"
+          className="pt-6 border-t border-sage/25 flex flex-wrap items-center justify-center gap-6 font-body text-xs text-charcoal/60"
         >
           <a
             href="https://www.houseofquran.com/qhelp.htm"

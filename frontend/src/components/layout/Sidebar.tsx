@@ -11,10 +11,10 @@ const navItems = [
 
 export function Sidebar() {
   return (
-    <aside className="hidden lg:flex flex-col w-56 xl:w-64 shrink-0 fixed left-0 top-0 bottom-0 z-40 bg-white/95 backdrop-blur-lg border-r border-sage/20 safe-top safe-bottom">
-      <div className="p-6 border-b border-sage/20">
+    <aside className="hidden lg:flex flex-col w-56 xl:w-64 shrink-0 fixed left-0 top-0 bottom-0 z-40 bg-white/95 backdrop-blur-lg border-r border-sage/25 safe-top safe-bottom">
+      <div className="p-6 border-b border-sage/25">
         <p className="text-lg font-arabic text-primary">السلام عليكم</p>
-        <p className="text-sm font-semibold text-charcoal mt-0.5">Maison du Coran</p>
+        <p className="font-heading text-sm font-semibold text-charcoal mt-0.5 tracking-tight">Maison du Coran</p>
       </div>
       <nav className="flex-1 p-4 flex flex-col gap-1">
         {navItems.map(({ to, icon: Icon, label }) => (

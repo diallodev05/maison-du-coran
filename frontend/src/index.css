@@ -56,18 +56,62 @@
   font-display: swap;
 }
 
+/* Urdunigaar Quranic fonts — top fonts for Quran apps
+   https://urdunigaar.com/download-quranic-font-quran-standard-font-islamic-fonts/ */
+@font-face {
+  font-family: "Al Qalam Quran Majeed";
+  src:
+    local("Al Qalam Quran Majeed"),
+    url("/fonts/al_qalam_majeed.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hafs Arabic";
+  src:
+    local("Hafs Arabic"),
+    url("/fonts/hafs_arabic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Muhammadi Quranic";
+  src:
+    local("Muhammadi Quranic"),
+    url("/fonts/muhammadi_quranic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AL Mushaf";
+  src:
+    local("AL Mushaf"),
+    url("/fonts/al_mushaf.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-primary: #0f3d2e;
-  --color-cream: #f6f4ed;
-  --color-sage: #a8c3a0;
-  --color-gold: #c9a227;
-  --color-charcoal: #1e1e1e;
-  --radius-card: 16px;
-  --shadow-soft: 0 4px 20px rgba(15, 61, 46, 0.08);
-  --shadow-card: 0 4px 24px rgba(15, 61, 46, 0.06);
-  /* Default Arabic: me_quranR3HOQ (House of Quran), fallback Amiri */
-  --font-arabic: "me_quranR3HOQ", "Amiri", serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-primary: #0d3526;
+  --color-primary-light: #145c3e;
+  --color-cream: #f5f2ea;
+  --color-sage: #9bb894;
+  --color-gold: #b8922f;
+  --color-charcoal: #1a1a1a;
+  --radius-card: 18px;
+  --shadow-soft: 0 4px 24px rgba(13, 53, 38, 0.06);
+  --shadow-card: 0 8px 32px rgba(13, 53, 38, 0.08);
+  /* Typography — Quran identity: Crimson Pro (headings), DM Sans (body) */
+  --font-heading: "Crimson Pro", "Amiri", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-arabic: "KFGQPC Uthmanic Script HAFS", "Amiri", serif;
 }
 
 @layer base {
@@ -77,7 +121,15 @@
 
   body {
     @apply bg-cream text-charcoal min-h-screen;
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
   }
 
   .font-arabic {
@@ -113,12 +165,30 @@
   .font-arabic-kfgqpc-naskh {
     font-family: "KFGQPC Uthman Taha Naskh", "Amiri", serif;
   }
+  /* Urdunigaar — Al Qalam, Hafs, Muhammadi, AL Mushaf */
+  .font-arabic-al-qalam {
+    font-family: "Al Qalam Quran Majeed", "Amiri", serif;
+  }
+  .font-arabic-hafs {
+    font-family: "Hafs Arabic", "Amiri", serif;
+  }
+  .font-arabic-muhammadi {
+    font-family: "Muhammadi Quranic", "Amiri", serif;
+  }
+  .font-arabic-mushaf {
+    font-family: "AL Mushaf", "Amiri", serif;
+  }
 }
 
-/* Islamic geometric pattern - very subtle */
+/* Islamic geometric pattern — Quran identity, subtle */
 .bg-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='%230F3D2E' fill-opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='%230d3526' fill-opacity='0.025'/%3E%3Cpath d='M40 20L60 40L40 60L20 40Z' fill='%230d3526' fill-opacity='0.02'/%3E%3C/svg%3E");
 }
+
+/* Typography utilities */
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body); }
+.tracking-tight-heading { letter-spacing: -0.025em; }
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0);
