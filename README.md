@@ -8,13 +8,13 @@ Données alignées sur [House of Quran](https://www.houseofquran.com/) (qurantea
 
 | Fichier | Contenu |
 |--------|---------|
-| **`surahs.ts`** | 114 sourates : numéro, nom latin/arabe, versets, Juz |
-| **`juz.ts`** | 30 Juz + labels arabe |
-| **`reciters.ts`** | 18 récitateurs (HoQ « 15+ reciters ») + Hesham El-Gamal |
-| **`translations.ts`** | Traductions (Arabic, English, French Hamidullah, German, Spanish, Turkish, etc.) |
-| **`playOptions.ts`** | Modes lecture, répétitions, pause, niveaux pratique, alignement, polices |
-| **`memorizationOptions.ts`** | Modes Hifz, répétitions, masquer texte après N×, pause |
-| **`index.ts`** | Ré-export du module `data` |
+| **`src/data/surahs.ts`** | 114 sourates : numéro, nom latin/arabe, versets, Juz |
+| **`src/data/juz.ts`** | 30 Juz + labels arabe |
+| **`src/data/reciters.ts`** | 18 récitateurs (HoQ « 15+ reciters ») + Hesham El-Gamal |
+| **`src/data/translations.ts`** | Traductions (Arabic, English, French Hamidullah, German, Spanish, Turkish, etc.) |
+| **`src/data/playOptions.ts`** | Modes lecture, répétitions, pause, niveaux pratique, alignement, polices |
+| **`src/data/memorizationOptions.ts`** | Modes Hifz, répétitions, masquer texte après N×, pause |
+| **`src/data/index.ts`** | Ré-export du module `data` |
 
 Sélecteurs partagés : `SurahSelector`, `VerseRangePicker`, `JuzSelector`.
 
@@ -22,11 +22,11 @@ Sélecteurs partagés : `SurahSelector`, `VerseRangePicker`, `JuzSelector`.
 
 - **Texte des versets** : [Quran.com API v4](https://api.quran.com/api/v4) (champs `text_uthmani`, traductions).
 - **Audio** : CDN officiel [verses.quran.com](https://verses.quran.com/) (verset et mot à mot). Pas d’extraction d’URLs côté HoQ ; on utilise cette API.
-- **Récitateurs** : IDs API (1 = Abdul Basit, 3 = Mishary, 5 = Saad Al-Ghamdi, 7 = Sudais, 8 = Shuraim) mappés dans `reciters.ts` via `apiRecitationId`.
+- **Récitateurs** : IDs API (1 = Abdul Basit, 3 = Mishary, 5 = Saad Al-Ghamdi, 7 = Sudais, 8 = Shuraim) mappés dans `src/data/reciters.ts` via `apiRecitationId`.
 
 ## Polices arabes (comme House of Quran)
 
-- **Options** : Me Quran, Me Quran Simplified, PDMS Saleem, Amiri, Par défaut (cf. `playOptions.ts` → `FONT_OPTIONS`).
+- **Options** : Me Quran, Me Quran Simplified, PDMS Saleem, Amiri, Par défaut (cf. `src/data/playOptions.ts` → `FONT_OPTIONS`).
 - **Me Quran / PDMS Saleem** : placez les fichiers dans `public/fonts/` (voir `public/fonts/README.md`). Téléchargement Me Quran : [houseofquran.com/downloads](https://www.houseofquran.com/downloads/me_quranR3HOQ.ttf).
 - **Repli** : Amiri, Noto Naskh Arabic, Scheherazade New (Google Fonts) si les polices HoQ ne sont pas présentes.
 
@@ -37,6 +37,10 @@ Sélecteurs partagés : `SurahSelector`, `VerseRangePicker`, `JuzSelector`.
 - **Écouter** — **Sourate** (114), **De / À versets**, récitateur, mot à mot, play, vitesse, répéter
 - **Mémoriser** — **Sourate + De–À**, options (Réviser / Test, enchaîner versets, répétitions avant masquage), écoute → récitation → feedback
 - **Progrès** — Juz, stats, activité hebdo
+
+## Structure du projet
+
+Application unique à la racine : `src/` (composants, écrans, hooks, données), `public/` (fonts, favicon). Pas de backend.
 
 ## Tech
 
