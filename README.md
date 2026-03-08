@@ -24,7 +24,7 @@ Sélecteurs partagés : `SurahSelector`, `VerseRangePicker`, `JuzSelector`.
 - **Audio** : CDN officiel [verses.quran.com](https://verses.quran.com/) (verset et mot à mot). Pas d’extraction d’URLs côté HoQ ; on utilise cette API.
 - **Récitateurs** : IDs API (1 = Abdul Basit, 3 = Mishary, 5 = Saad Al-Ghamdi, 7 = Sudais, 8 = Shuraim) mappés dans `src/data/reciters.ts` via `apiRecitationId`.
 
-## Polices arabes (comme House of Quran)
+## Polices arabes 
 
 - **Options** : Me Quran, Me Quran Simplified, PDMS Saleem, Amiri, Par défaut (cf. `src/data/playOptions.ts` → `FONT_OPTIONS`).
 - **Me Quran / PDMS Saleem** : placez les fichiers dans `public/fonts/` (voir `public/fonts/README.md`). Téléchargement Me Quran : [houseofquran.com/downloads](https://www.houseofquran.com/downloads/me_quranR3HOQ.ttf).
