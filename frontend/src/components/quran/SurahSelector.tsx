@@ -29,7 +29,7 @@ export function SurahSelector({ value, onSelect, placeholder = 'Choisir une sour
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full rounded-xl border border-sage/40 bg-white px-4 py-3 text-left text-charcoal flex items-center justify-between gap-2 hover:border-sage/60 transition-colors"
+        className="w-full rounded-xl border border-sage/40 bg-white px-4 py-3 min-h-[44px] text-left text-charcoal flex items-center justify-between gap-2 hover:border-sage/60 transition-colors"
       >
         <span className={value ? 'font-medium' : 'text-charcoal/50'}>
           {value ? `${value.number}. ${value.nameLatin} (${value.verseCount} versets)` : placeholder}
@@ -39,7 +39,7 @@ export function SurahSelector({ value, onSelect, placeholder = 'Choisir une sour
 
       {open && (
         <>
-          <div className="absolute top-full left-0 right-0 mt-1 rounded-xl border border-sage/30 bg-white shadow-card z-50 max-h-[280px] flex flex-col overflow-hidden">
+          <div className="absolute top-full left-0 right-0 mt-1 rounded-xl border border-sage/30 bg-white shadow-card z-50 max-h-[min(70vh,280px)] flex flex-col overflow-hidden">
             <div className="p-2 border-b border-sage/20 flex items-center gap-2">
               <Search size={18} className="text-charcoal/50 shrink-0" />
               <input

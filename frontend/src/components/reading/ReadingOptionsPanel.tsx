@@ -41,12 +41,12 @@ function Section({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border-b border-sage/20 last:border-0">
+      <div className={`border-b last:border-0 ${dark ? 'border-dark-border' : 'border-sage/20'}`}>
       <button
         type="button"
         onClick={() => setOpen(!open)}
         className={`w-full flex items-center gap-2 py-3 px-3 text-left font-medium text-sm ${
-          dark ? 'text-cream/90' : 'text-charcoal'
+          dark ? 'text-dark-text' : 'text-charcoal'
         }`}
       >
         {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
@@ -78,7 +78,7 @@ function Select({
   const opts = typeof options[0] === 'number' ? (options as number[]).map((n) => ({ id: String(n), label: String(n) })) : (options as { id: string; label: string }[]);
   return (
     <div>
-      <label className={`block text-xs font-medium mb-1 ${dark ? 'text-cream/70' : 'text-charcoal/70'}`}>
+      <label className={`block text-xs font-medium mb-1 ${dark ? 'text-dark-muted' : 'text-charcoal/70'}`}>
         {label}
       </label>
       <select
@@ -88,7 +88,7 @@ function Select({
           onChange(numeric ? Number(v) : v);
         }}
         className={`w-full rounded-lg border text-sm py-1.5 px-2 ${
-          dark ? 'bg-charcoal/50 border-sage/30 text-cream' : 'bg-white border-sage/30 text-charcoal'
+          dark ? 'bg-dark-surface border-dark-border text-dark-text' : 'bg-white border-sage/30 text-charcoal'
         }`}
       >
         {opts.map((o) => (
@@ -116,7 +116,7 @@ function RadioGroup<T extends string>({
 }) {
   return (
     <div>
-      <span className={`block text-xs font-medium mb-2 ${dark ? 'text-cream/70' : 'text-charcoal/70'}`}>
+      <span className={`block text-xs font-medium mb-2 ${dark ? 'text-dark-muted' : 'text-charcoal/70'}`}>
         {label}
       </span>
       <div className="space-y-1.5">
@@ -124,7 +124,7 @@ function RadioGroup<T extends string>({
           <label
             key={o.id}
             className={`flex items-center gap-2 cursor-pointer text-sm ${
-              dark ? 'text-cream/90' : 'text-charcoal'
+              dark ? 'text-dark-text' : 'text-charcoal'
             }`}
           >
             <input
@@ -154,7 +154,7 @@ function Toggle({
   dark?: boolean;
 }) {
   return (
-    <label className={`flex items-center justify-between gap-2 cursor-pointer text-sm ${dark ? 'text-cream/90' : 'text-charcoal'}`}>
+    <label className={`flex items-center justify-between gap-2 cursor-pointer text-sm ${dark ? 'text-dark-text' : 'text-charcoal'}`}>
       <span>{label}</span>
       <button
         type="button"
@@ -183,7 +183,7 @@ export function ReadingOptionsPanel({
 
   return (
     <div
-      className={`overflow-y-auto ${dark ? 'bg-charcoal/95 text-cream' : 'bg-white/95'} rounded-xl border border-sage/20 shadow-card ${className}`}
+      className={`overflow-y-auto ${dark ? 'bg-dark-surface-elevated text-dark-text' : 'bg-white/95'} rounded-xl border ${dark ? 'border-dark-border' : 'border-sage/20'} shadow-card ${className}`}
     >
       <div className="sticky top-0 z-10 flex items-center gap-2 py-3 px-3 border-b border-sage/20 bg-inherit">
         <Settings2 size={18} />
