@@ -131,7 +131,10 @@ export function ReadScreen() {
   const [nightMode, setNightMode] = useState(() => getStoredNightMode());
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [showTranslation, setShowTranslation] = useState(() => getStoredShowTranslation());
+  const [hoveredVerse, setHoveredVerse] = useState<number | null>(null);
+  const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null);
   const settingsRef = useRef<HTMLElement>(null);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Use clamped range for display and play (avoids out-of-range when surah has fewer verses)
   const clampedFrom = Math.min(fromVerse, verseCount);
@@ -188,13 +191,43 @@ export function ReadScreen() {
     }
   };
 
-  // Tanzil-style: verse number currently playing (for highlighting Arabic + translation)
+  // Tanzil-style: highlight only when track is for the current surah (strict sync)
   const currentPlayingVerse =
-    track && (track.surahNumber == null || track.surahNumber === surahNumber)
+    track && track.surahNumber === surahNumber
       ? track.fromVerse + track.currentIndex
       : null;
   const isPlayingVerse = (verseNumber: number) =>
     currentPlayingVerse === verseNumber;
+
+  const getVerseTranslation = (verseNumber: number) =>
+    verses.find((v) => v.verse_number === verseNumber)?.translations?.[0]?.text?.trim() ?? "";
+
+  const handleVerseMouseEnter = (verseNumber: number, e: React.MouseEvent) => {
+    hoverTimeoutRef.current = setTimeout(() => {
+      setHoveredVerse(verseNumber);
+      setHoverPos({ x: e.clientX, y: e.clientY });
+    }, 200);
+  };
+
+  const handleVerseMouseLeave = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    setHoveredVerse(null);
+    setHoverPos(null);
+  };
+
+  const handleVerseMouseMove = (e: React.MouseEvent) => {
+    if (hoveredVerse != null) setHoverPos({ x: e.clientX, y: e.clientY });
+  };
+
+  const handleVerseFocus = (verseNumber: number, e: React.FocusEvent) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    setHoveredVerse(verseNumber);
+    setHoverPos({ x: rect.left + rect.width / 2, y: rect.top });
+  };
 
   // Scroll translation and Arabic panels so the playing verse is in view (Tanzil-style)
   useEffect(() => {
@@ -204,6 +237,12 @@ export function ReadScreen() {
       el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   }, [currentPlayingVerse]);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
+  }, []);
 
   // Lock body scroll when settings open
   useEffect(() => {
@@ -357,7 +396,7 @@ export function ReadScreen() {
               className={`absolute right-0 top-0 bottom-0 w-full max-w-sm flex flex-col shadow-2xl ${nightMode ? "bg-charcoal" : "bg-cream"}`}
             >
           <div className="flex items-center justify-between p-4 border-b border-sage/20">
-            <h2 className={`text-lg font-semibold ${nightMode ? "text-cream" : "text-charcoal"}`}>Paramètres</h2>
+            <h2 className={`font-heading text-lg font-semibold ${nightMode ? "text-cream" : "text-charcoal"}`}>Paramètres</h2>
             <button onClick={() => setSettingsOpen(false)} className={`p-2 rounded-xl ${nightMode ? "hover:bg-sage/20 text-cream" : "hover:bg-sage/20 text-charcoal"}`} aria-label="Fermer">
               <X size={20} />
             </button>
@@ -532,29 +571,58 @@ export function ReadScreen() {
                               handlePlayVerse(verse);
                             }
                           }}
-                          className={`flex gap-4 items-start rounded-2xl p-4 cursor-pointer transition-all duration-200 active:scale-[0.99] ${
-                            playing
-                              ? nightMode
-                                ? "bg-primary/20 ring-2 ring-primary/40 shadow-sm"
-                                : "bg-primary/12 ring-2 ring-primary/30 shadow-sm"
-                              : nightMode
-                                ? "hover:bg-charcoal/80"
-                                : "hover:bg-sage/15"
-                          }`}
+                          className="flex gap-4 items-start rounded-2xl p-4 cursor-pointer transition-all duration-200 active:scale-[0.99] group"
                         >
-                          <span className={`text-lg font-semibold shrink-0 w-8 ${nightMode ? "text-cream/60" : "text-primary/80"}`}>
+                          <span
+                            className={`text-lg font-semibold shrink-0 w-8 transition-colors ${
+                              playing ? "text-gold" : nightMode ? "text-cream/60 group-hover:text-primary-light" : "text-primary/80 group-hover:text-primary-light"
+                            }`}
+                          >
                             {toArabicIndic(verse.verse_number)}
                           </span>
-                          <p className={`flex-1 text-base leading-relaxed ${nightMode ? "text-cream/90" : "text-charcoal/85"}`}>
+                          <p
+                            className={`flex-1 text-base leading-relaxed transition-colors ${
+                              playing ? "text-gold" : nightMode ? "text-cream/90 group-hover:text-primary-light" : "text-charcoal/85 group-hover:text-primary-light"
+                            }`}
+                          >
                             {translationText || "—"}
                           </p>
-                          <Volume2 size={18} className={`shrink-0 mt-0.5 ${playing ? "text-primary" : nightMode ? "text-cream/50" : "text-charcoal/40"}`} />
+                          <Volume2
+                            size={18}
+                            className={`shrink-0 mt-0.5 transition-colors ${playing ? "text-gold" : nightMode ? "text-cream/50 group-hover:text-primary-light" : "text-charcoal/40 group-hover:text-primary-light"}`}
+                          />
                         </div>
                       );
                     })}
                   </div>
                 </div>
               </section>
+            )}
+
+            {/* Translation tooltip — Tanzil-style: show on hover */}
+            {hoveredVerse != null && getVerseTranslation(hoveredVerse) && hoverPos && (
+              <div
+                className="fixed z-50 pointer-events-none max-w-sm transition-opacity duration-200"
+                style={{
+                  left: Math.min(Math.max(hoverPos.x - 120, 12), window.innerWidth - 280),
+                  top: Math.max(hoverPos.y - 100, 12),
+                }}
+              >
+                <div
+                  className={`rounded-xl px-4 py-3 shadow-xl border backdrop-blur-md ${
+                    nightMode
+                      ? "bg-charcoal/95 border-primary/40 text-cream"
+                      : "bg-white/95 border-sage/30 text-charcoal"
+                  }`}
+                >
+                  <p className="text-xs font-semibold mb-1.5 opacity-80">
+                    {translationLabel} ({hoveredVerse})
+                  </p>
+                  <p className="text-sm leading-relaxed">
+                    {getVerseTranslation(hoveredVerse)}
+                  </p>
+                </div>
+              </div>
             )}
 
             {/* Arabic — centered, focus */}
@@ -584,6 +652,11 @@ export function ReadScreen() {
                         key={verse.verse_key}
                         data-playing-verse={verse.verse_number}
                         onClick={() => handlePlayVerse(verse)}
+                        onMouseEnter={(e) => handleVerseMouseEnter(verse.verse_number, e)}
+                        onMouseLeave={handleVerseMouseLeave}
+                        onMouseMove={handleVerseMouseMove}
+                        onFocus={(e) => handleVerseFocus(verse.verse_number, e)}
+                        onBlur={handleVerseMouseLeave}
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => {
@@ -592,12 +665,10 @@ export function ReadScreen() {
                             handlePlayVerse(verse);
                           }
                         }}
-                        className={`inline align-baseline cursor-pointer rounded-xl px-2 py-1 -mx-1 transition-all duration-200 active:scale-[0.98] ${
+                        className={`inline align-baseline cursor-pointer rounded-xl px-2.5 py-1.5 -mx-1 transition-all duration-200 active:scale-[0.98] relative group/verse ${
                           playing
-                            ? nightMode
-                              ? "bg-primary/25 ring-2 ring-primary/40"
-                              : "bg-primary/15 ring-2 ring-primary/30"
-                            : "hover:bg-sage/20"
+                            ? "text-gold font-semibold"
+                            : "hover:text-gold/90"
                         }`}
                       >
                         {/* Full verse in one block so the font renders with proper Arabic joining */}
@@ -606,14 +677,12 @@ export function ReadScreen() {
                         </span>
                         {index < verses.length - 1 && (
                           <span
-                            className={`inline-flex items-center justify-center min-w-7 h-7 px-1 rounded-full border-2 border-current text-[0.85em] font-medium mx-1 select-none ${
+                            className={`inline-flex items-center justify-center min-w-7 h-7 px-1 rounded-full text-[0.85em] font-semibold mx-2 select-none transition-colors ${
                               playing
-                                ? nightMode
-                                  ? "bg-primary/30"
-                                  : "bg-primary/20"
+                                ? "text-gold"
                                 : nightMode
-                                  ? "bg-cream/10 opacity-90"
-                                  : "bg-sage/15 opacity-80"
+                                  ? "text-cream/70 group-hover/verse:text-gold/90"
+                                  : "text-primary/70 group-hover/verse:text-gold/90"
                             }`}
                             style={{ fontFamily }}
                             aria-hidden
