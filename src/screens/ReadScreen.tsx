@@ -275,9 +275,31 @@ export function ReadScreen() {
   useEffect(() => {
     if (currentPlayingVerse == null) return;
     const sel = `[data-playing-verse="${currentPlayingVerse}"]`;
-    document.querySelectorAll(sel).forEach((el) => {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
+    const scrollable = (el: Element): HTMLElement | null => {
+      let parent = el.parentElement;
+      while (parent) {
+        const { overflowY, overflow } = getComputedStyle(parent);
+        const scrollableY = overflowY === "auto" || overflowY === "scroll" || overflow === "auto" || overflow === "scroll";
+        if (scrollableY && parent.scrollHeight > parent.clientHeight) return parent;
+        parent = parent.parentElement;
+      }
+      return null;
+    };
+    const run = () => {
+      document.querySelectorAll(sel).forEach((el) => {
+        const container = scrollable(el);
+        if (container) {
+          const elRect = (el as HTMLElement).getBoundingClientRect();
+          const contRect = container.getBoundingClientRect();
+          const scrollTop = container.scrollTop + (elRect.top - contRect.top) - contRect.height / 2 + elRect.height / 2;
+          container.scrollTo({ top: Math.max(0, scrollTop), behavior: "smooth" });
+        } else {
+          (el as HTMLElement).scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    };
+    const id = requestAnimationFrame(() => requestAnimationFrame(run));
+    return () => cancelAnimationFrame(id);
   }, [currentPlayingVerse]);
 
   useEffect(() => {
