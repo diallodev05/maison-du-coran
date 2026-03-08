@@ -17,7 +17,7 @@ const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 export function ProgressScreen() {
   return (
     <div className="min-h-screen bg-cream bg-pattern">
-      <div className="px-5 md:px-8 lg:px-10 xl:px-12 pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 safe-top max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+      <div className="px-4 sm:px-5 md:px-8 lg:px-10 xl:px-12 pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 safe-top max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
         <header className="mb-6 md:mb-8">
           <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold text-charcoal">Progrès</h1>
           <p className="text-sm text-charcoal/60 mt-0.5">Ton activité et ta mémorisation.</p>
@@ -34,7 +34,7 @@ export function ProgressScreen() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-8 md:mb-10 lg:grid-cols-4">
           {stats.map((item, i) => (
             <motion.div
               key={item.label}
@@ -62,14 +62,14 @@ export function ProgressScreen() {
         >
           <Card variant="elevated">
             <p className="text-sm font-medium text-charcoal/70 mb-4">Activité cette semaine</p>
-            <div className="flex items-end justify-between gap-2 h-24">
+            <div className="flex items-end justify-between gap-1 sm:gap-2 h-24">
               {weekData.map((h, i) => (
                 <div key={days[i]} className="flex-1 flex flex-col items-center justify-end min-w-0">
                   <motion.div
                     initial={{ height: 0 }}
                     animate={{ height: `${h}%` }}
                     transition={{ delay: 0.3 + i * 0.05, duration: 0.4 }}
-                    className="w-full max-w-[32px] rounded-t bg-primary/30 min-h-[8px]"
+                    className="w-full max-w-[28px] sm:max-w-[32px] rounded-t bg-primary/30 min-h-[8px]"
                   />
                 </div>
               ))}

@@ -27,7 +27,7 @@ export function OnboardingScreen() {
 
   if (showLogin) {
     return (
-      <div className="min-h-screen bg-cream flex flex-col items-center justify-center px-6 md:px-8 lg:px-12">
+      <div className="min-h-screen bg-cream flex flex-col items-center justify-center px-4 sm:px-6 md:px-8 lg:px-12 safe-top safe-bottom">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -60,7 +60,7 @@ export function OnboardingScreen() {
 
   return (
     <div className="min-h-screen bg-cream bg-pattern flex flex-col">
-      <div className="flex-1 flex flex-col items-center justify-center px-8 md:px-12 lg:px-16 pt-12 md:pt-16">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 md:px-12 lg:px-16 pt-12 md:pt-16 safe-top">
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -92,7 +92,7 @@ export function OnboardingScreen() {
         </div>
       </div>
 
-      <div className="p-6 md:p-8 lg:p-10 safe-bottom max-w-md mx-auto w-full">
+      <div className="p-4 sm:p-6 md:p-8 lg:p-10 safe-bottom max-w-md mx-auto w-full">
         {step < slides.length - 1 ? (
           <Button fullWidth size="lg" onClick={() => setStep(step + 1)}>
             Suivant

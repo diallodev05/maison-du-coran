@@ -101,8 +101,8 @@ export function MemorizeScreen() {
 
   return (
     <div className="min-h-screen bg-cream bg-pattern">
-      <div className="px-5 md:px-8 lg:px-10 xl:px-12 pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 safe-top max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
-        <div className="flex items-center justify-between mb-6 md:mb-8">
+      <div className="px-4 sm:px-5 md:px-8 lg:px-10 xl:px-12 pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 safe-top max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 md:mb-8">
           <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold text-charcoal">Mémorisation (Hifz)</h1>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/15">
             <span className="text-lg">🔥</span>
@@ -160,11 +160,11 @@ export function MemorizeScreen() {
 
               <div className="space-y-3">
                 <p className="text-sm font-medium text-charcoal/80">Mode</p>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     type="button"
                     onClick={() => setMode('revise')}
-                    className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 py-3 transition-colors ${
+                    className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 py-3 min-h-[44px] transition-colors ${
                       mode === 'revise' ? 'border-primary bg-primary/10 text-primary' : 'border-sage/30'
                     }`}
                   >
@@ -174,7 +174,7 @@ export function MemorizeScreen() {
                   <button
                     type="button"
                     onClick={() => setMode('test')}
-                    className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 py-3 transition-colors ${
+                    className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 py-3 min-h-[44px] transition-colors ${
                       mode === 'test' ? 'border-primary bg-primary/10 text-primary' : 'border-sage/30'
                     }`}
                   >

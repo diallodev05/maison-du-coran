@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Play, Pause, User, Mic2, BookOpen } from 'lucide-react';
@@ -16,6 +16,7 @@ export function ListenScreen() {
   const [toVerse, setToVerse] = useState(7);
   const [reciter, setReciter] = useState(RECITERS[0]);
   const [wordByWord, setWordByWord] = useState(false);
+  const shouldReplayOnReciterChangeRef = useRef(false);
 
   useEffect(() => {
     if (surah) {
@@ -25,7 +26,7 @@ export function ListenScreen() {
   }, [surah]);
 
   const apiRecitationId = reciter?.apiRecitationId ?? 1;
-  const { verses, getVerseAudioUrl } = useQuranVerses(
+  const { verses, loading, getVerseAudioUrl } = useQuranVerses(
     surah?.number ?? 1,
     fromVerse,
     toVerse,
@@ -33,6 +34,22 @@ export function ListenScreen() {
   );
 
   const { playQueue, stop, playing } = useGlobalAudio();
+
+  // Replay with new reciter when reciter changes during playback
+  useEffect(() => {
+    if (!loading && verses.length > 0 && shouldReplayOnReciterChangeRef.current && surah) {
+      shouldReplayOnReciterChangeRef.current = false;
+      const urls = verses.map((v) => getVerseAudioUrl(v)).filter(Boolean);
+      if (urls.length > 0) {
+        playQueue(urls, {
+          surahName: surah.nameLatin,
+          surahNumber: surah.number,
+          fromVerse,
+          toVerse,
+        });
+      }
+    }
+  }, [loading, verses, getVerseAudioUrl, playQueue, surah, fromVerse, toVerse]);
 
   const handlePlayPause = useCallback(() => {
     if (playing) {
@@ -59,7 +76,7 @@ export function ListenScreen() {
 
   return (
     <div className="min-h-screen bg-cream bg-pattern">
-      <div className="px-5 md:px-8 lg:px-10 xl:px-12 pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 safe-top max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+      <div className="px-4 sm:px-5 md:px-8 lg:px-10 xl:px-12 pt-6 md:pt-8 lg:pt-10 pb-8 md:pb-10 safe-top max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
         <motion.header
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -97,8 +114,14 @@ export function ListenScreen() {
                 <button
                   key={r.id}
                   type="button"
-                  onClick={() => setReciter(r)}
-                  className={`flex items-center gap-2 rounded-xl px-4 py-2.5 border-2 transition-colors ${
+                  onClick={() => {
+                    if (playing && r.id !== reciter.id) {
+                      shouldReplayOnReciterChangeRef.current = true;
+                      stop();
+                    }
+                    setReciter(r);
+                  }}
+                  className={`flex items-center gap-2 rounded-xl px-4 py-3 min-h-[44px] border-2 transition-colors ${
                     reciter.id === r.id ? 'border-primary bg-primary/10 text-primary' : 'border-sage/30'
                   }`}
                 >
