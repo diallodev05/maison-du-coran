@@ -41,7 +41,7 @@ export function getArabicFontFamily(fontId: string): string {
     hafs_arabic: "'Hafs Arabic', 'Amiri', serif",
     muhammadi: "'Muhammadi Quranic', 'Amiri', serif",
     al_mushaf: "'AL Mushaf', 'Amiri', serif",
-    scheherazade: "'Scheherazade New', serif",
+    scheherazade: "'Scheherazade New', 'Amiri', serif",
     amiri: "'Amiri', serif",
     default: "'KFGQPC Uthmanic Script HAFS', 'Amiri', 'Noto Naskh Arabic', serif",
     noto_naskh: "'Noto Naskh Arabic', serif",

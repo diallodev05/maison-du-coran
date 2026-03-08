@@ -34,7 +34,7 @@ export function AudioPlayerWidget() {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 80, opacity: 0 }}
         transition={{ type: 'spring', damping: 25 }}
-        className="fixed bottom-0 left-0 right-0 z-50 safe-bottom"
+        className="fixed left-0 right-0 z-50 bottom-16 lg:bottom-0 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <div className="mx-3 mb-3 md:mx-6 md:mb-4 md:max-w-xl md:ml-auto md:mr-auto p-3 rounded-2xl bg-primary text-cream shadow-lg border border-primary/20 backdrop-blur">
           <div className="flex items-center gap-2">

@@ -37,7 +37,7 @@ export interface ReadingConfig {
 }
 
 export const DEFAULT_READING_CONFIG: ReadingConfig = {
-  reciterId: "abdul-basit",
+  reciterId: "abdul-rahman-al-sudais",
   translationId: "fr-hamidullah",
   playMode: "word-and-verse",
   repeatWord: 1,

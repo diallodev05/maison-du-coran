@@ -105,6 +105,13 @@
   --color-sage: #9bb894;
   --color-gold: #b8922f;
   --color-charcoal: #1a1a1a;
+  /* Dark mode — warm, readable palette for Quran reading (reduced eye strain) */
+  --color-dark-bg: #161d1a;
+  --color-dark-surface: #1e2622;
+  --color-dark-surface-elevated: #242d29;
+  --color-dark-text: #f2efe6;
+  --color-dark-muted: #9aa896;
+  --color-dark-border: #2d3832;
   --radius-card: 18px;
   --shadow-soft: 0 4px 24px rgba(13, 53, 38, 0.06);
   --shadow-card: 0 8px 32px rgba(13, 53, 38, 0.08);
@@ -117,6 +124,7 @@
 @layer base {
   html {
     @apply antialiased;
+    overflow-x: hidden;
   }
 
   body {
@@ -124,6 +132,7 @@
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -156,7 +165,7 @@
     font-family: "Scheherazade New", serif;
   }
   .font-arabic-default {
-    font-family: "me_quranR3HOQ", "Amiri", "Noto Naskh Arabic", serif;
+    font-family: "KFGQPC Uthmanic Script HAFS", "Amiri", "Noto Naskh Arabic", serif;
   }
   /* Tanzil.net fonts — KFGQPC (King Fahd) */
   .font-arabic-kfgqpc-hafs {
@@ -210,14 +219,19 @@
   border: 0;
 }
 
-/* Desktop-first responsive container */
+/* Responsive container — mobile-first */
 .container-app {
   width: 100%;
-  max-width: 28rem; /* 448px mobile */
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+@media (min-width: 640px) {
+  .container-app {
+    max-width: 28rem;
+  }
 }
 @media (min-width: 768px) {
   .container-app {
