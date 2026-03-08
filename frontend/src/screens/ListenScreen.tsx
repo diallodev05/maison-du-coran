@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, Pause, User, Mic2 } from 'lucide-react';
+import { Play, Pause, User, Mic2, BookOpen } from 'lucide-react';
 import { SurahSelector } from '../components/quran/SurahSelector';
 import { VerseRangePicker } from '../components/quran/VerseRangePicker';
 import { getSurahByNumber } from '../data/surahs';
@@ -39,10 +40,22 @@ export function ListenScreen() {
       return;
     }
     const urls = verses.map((v) => getVerseAudioUrl(v)).filter(Boolean);
-    if (urls.length > 0) {
-      playQueue(urls, { surahName: surah?.nameLatin ?? '', fromVerse, toVerse });
+    if (urls.length > 0 && surah) {
+      playQueue(urls, {
+        surahName: surah.nameLatin,
+        surahNumber: surah.number,
+        fromVerse,
+        toVerse,
+      });
     }
-  }, [playing, verses, getVerseAudioUrl, playQueue, stop, surah?.nameLatin, fromVerse, toVerse]);
+  }, [playing, verses, getVerseAudioUrl, playQueue, stop, surah, fromVerse, toVerse]);
+
+  const navigate = useNavigate();
+  const handleOpenRead = () => {
+    if (surah) {
+      navigate('/lire', { state: { surahNumber: surah.number, fromVerse, toVerse } });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-cream bg-pattern">
@@ -52,7 +65,7 @@ export function ListenScreen() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-6 md:mb-8"
         >
-          <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold text-charcoal">Écouter</h1>
+          <h1 className="font-heading text-xl md:text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight">Écouter</h1>
           <p className="text-sm text-charcoal/60 mt-0.5">
             Sourate · De–À versets · Récitateur — comme House of Quran.
           </p>
@@ -142,9 +155,19 @@ export function ListenScreen() {
             </button>
           </motion.div>
           {surah && (
-            <p className="text-sm text-charcoal/60 mb-2">
-              {surah.nameLatin} · versets {fromVerse}–{toVerse}
-            </p>
+            <div className="flex flex-col items-center gap-2 mb-6">
+              <p className="text-sm text-charcoal/60">
+                {surah.nameLatin} · versets {fromVerse}–{toVerse}
+              </p>
+              <button
+                type="button"
+                onClick={handleOpenRead}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
+              >
+                <BookOpen size={18} />
+                Ouvrir la lecture
+              </button>
+            </div>
           )}
 
           <div className="h-12 w-48 flex items-end justify-center gap-1 mb-8">
